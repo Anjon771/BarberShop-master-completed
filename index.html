@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>document.documentElement.classList.add("js")</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hair Studio | Barber Shop</title>
@@ -26,7 +27,7 @@
 <main id="main">
 <section class="hero" id="home">
   <div class="hero-text">
-    <h1>Hair Studio</h1>
+    <h1><span><i>Hair</i></span> <span><i>Studio</i></span></h1>
     <p>Sharp cuts, tidy beards and a proper wash, done by barbers who take their time.</p>
     <div class="row"><a class="btn" href="#book">Book a chair</a><a class="link" href="#prices">See prices</a></div>
     <p class="open" id="openNow" aria-live="polite"></p>
@@ -43,6 +44,10 @@
   </div>
 </section>
 
+<section class="cut" id="cut" data-pin><div class="stage">
+  <img class="under" src="img/pic-1.jpg" alt="A barber cutting a bearded client's hair with scissors" width="420" height="280"><p class="fresh">Fresh.</p><div class="half a" aria-hidden="true"><span>Time for a cut</span></div><div class="half b" aria-hidden="true"><span>Time for a cut</span></div>
+  <svg class="snip" viewBox="0 0 200 120" aria-hidden="true"><g class="bl t"><path d="M80 60 196 50 80 68z"/><circle cx="38" cy="84" r="20"/><path class="arm" d="M52 72 84 58"/></g><g class="bl u"><path d="M80 60 196 70 80 52z"/><circle cx="38" cy="36" r="20"/><path class="arm" d="M52 48 84 62"/></g><circle class="pinr" cx="84" cy="60" r="4"/></svg>
+</div></section>
 <section class="why" id="why">
   <div class="wrap why-grid">
     <img src="img/barber-man.jpg" alt="A barber in a flat cap cutting a client's hair" width="489" height="658" loading="lazy">
@@ -100,5 +105,6 @@
   </div>
 </footer>
 <script src="script.js"></script>
+<script src="motion.js"></script>
 </body>
 </html>
