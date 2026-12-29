@@ -1,28 +1,21 @@
-# :closed_book: BarberShop
+# Hair Studio
 
-### _BarberShop using JS !!_
+A barber shop website with a price list, a working booking form, common questions and opening hours. It works on phones and computers.
 
-### Link :link: https://rak-barbershop.netlify.app/
+Redesigned by [Anjon](https://github.com/Anjon771).
 
-## Interface
+## Run it
 
-<img src='imgbarber.jpg' />
+Open `index.html` in a browser. There is nothing to install.
 
-## Run Locally
+## Change it
 
-  - Run This command `https://github.com/developer-rak/BarberShop.git`
-  - You are now in the dev environment and you can play around
+- Services and prices: the `services` list at the top of `script.js`
+- Opening hours: `hoursFor` in `script.js`, and the footer in `index.html`
+- Colours: the first lines of `style.css`
 
-## ✨ Features
+The booking form is a demo and does not send bookings anywhere.
 
-  - Home
-  - Features
-  - Services
-  - Testimonials
-  - Meet Us
+## Source
 
-## ⚙️ Tech Stack
-  - HTML5
-  - CSS
-  - JavaScript
-  - Netlify
+Started from [BarberShop](https://github.com/developer-rak/BarberShop) by developer-rak. The page, styles and script were rewritten; the photos and logo come from the original. Fonts: Shrikhand and Figtree (SIL Open Font License).

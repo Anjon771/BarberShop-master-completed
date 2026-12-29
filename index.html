@@ -1,245 +1,104 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="./img/titlelogo.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Poppins:wght@100;200;400;500;600&display=swap">
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
-    <title>BarberShop</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hair Studio | Barber Shop</title>
+<meta name="claude:search" content="A barber shop website with a price list, a booking form with day and time slots, common questions and opening hours. Black, deep green and red with a striped barber pole band. A demo salon landing page.">
+<meta name="description" content="Haircuts, beard trims, styling and washes. See the price list and pick a time.">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#home"><img src="img/logo.png" alt="Barber, home" width="140" height="39"></a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav">
+    <a href="#prices">Prices</a>
+    <a href="#why">Why us</a>
+    <a href="#visit">Your visit</a>
+    <a href="#hours">Hours</a>
+    <a class="btn" href="#book">Book a chair</a>
+  </nav>
+</header>
 
-    <!-- ----------HEADER---------- -->
-    <section id="banner">
-        <img src="img/logo.png" class="logo">
-        <div class="banner-text">
-            <h1>Hair Studio</h1>
-            <p>Style Your Hair Is Style Your Life</p>
-            <div class="banner-btn">
-                <a href="#"><span></span>Find Out</a>
-                <a href="#"><span></span>Read More</a>
-            </div>
-        </div>
-    </section>
-    <div id="sideNav">
-        <nav>
-            <ul>
-                <li><a href="#banner">HOME</a></li>
-                <li><a href="#feature">FEATURES</a></li>
-                <li><a href="#service">SERVICES</a></li>
-                <li><a href="#testimonial">TESTIMONIAL</a></li>
-                <li><a href="#footer">MEET US</a></li>
-            </ul>
-        </nav>
+<main id="main">
+<section class="hero" id="home">
+  <div class="hero-text">
+    <h1>Hair Studio</h1>
+    <p>Sharp cuts, tidy beards and a proper wash, done by barbers who take their time.</p>
+    <div class="row"><a class="btn" href="#book">Book a chair</a><a class="link" href="#prices">See prices</a></div>
+    <p class="open" id="openNow" aria-live="polite"></p>
+  </div>
+  <div class="hero-img"><img src="img/pic-3.jpg" alt="A barber spraying a client's freshly combed hair" width="420" height="279"></div>
+</section>
+<div class="polewrap" aria-hidden="true"><div class="pole"></div></div>
+
+<section class="prices" id="prices">
+  <div class="wrap">
+    <h2>Price list</h2>
+    <p class="lead">Pick a service to start a booking.</p>
+    <ul class="board" id="board"></ul>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap why-grid">
+    <img src="img/barber-man.jpg" alt="A barber in a flat cap cutting a client's hair" width="489" height="658" loading="lazy">
+    <div>
+      <h2>Why sit in our chair</h2>
+      <h3>Experienced barbers</h3>
+      <p>We ask what you want, look at how your hair grows, and tell you honestly what will work.</p>
+      <h3>Book ahead, skip the queue</h3>
+      <p>Choose a service, a day and a time. Your chair is free when you walk in.</p>
+      <h3>One clear price</h3>
+      <p>The price on the board is the price you pay. Every cut includes a neck tidy.</p>
     </div>
-    <div id="MenuBtn">
-        <img src="img/menu.png" id="menu">
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap book-grid">
+    <div>
+      <h2>Book a chair</h2>
+      <p>Bookings are open for the next 30 days.</p>
+      <img src="img/beard.png" alt="" width="640" height="640" loading="lazy">
     </div>
-    <!-- ----------END HEADER---------- -->
+    <form id="form" novalidate>
+      <label for="service">Service</label>
+      <select id="service"></select>
+      <label for="date">Day</label>
+      <input id="date" type="date" required>
+      <fieldset><legend>Time</legend><div class="slots" id="slots"></div></fieldset>
+      <label for="name">Your name</label>
+      <input id="name" type="text" autocomplete="name" required>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" type="submit">Book this time</button>
+    </form>
+    <div class="ticket" id="ticket" tabindex="-1" hidden></div>
+  </div>
+</section>
 
-    <!-- ----------FEATURES---------- -->
-    <section id="feature">
-        <div class="title-text">
-            <p>FEATURES</p>
-            <h1>Why Choose Us</h1>
-        </div>
-        <div class="feature-box">
-            <div class="features">
-                <h1>Experienced Staff</h1>
-                <div class="features-desc">
-                    <div class="features-icon">
-                        <i class="fa fa-shield"></i>
-                    </div>
-                    <div class="feature-text">
-                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nemo nostrum aperiam repellendus
-                        numquam maxime facilis.</p>
-                    </div>
-                </div>
-                <h1>Pre Booking Online</h1>
-                <div class="features-desc">
-                    <div class="features-icon">
-                        <i class="fa fa-check-square"></i>
-                    </div>
-                    <div class="feature-text">
-                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nemo nostrum aperiam repellendus
-                        numquam maxime facilis.</p>
-                    </div>
-                </div>
-                <h1>Affordable Cost</h1>
-                <div class="features-desc">
-                    <div class="features-icon">
-                        <i class="fa fa-inr"></i>
-                    </div>
-                    <div class="feature-text">
-                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nemo nostrum aperiam repellendus
-                        numquam maxime facilis.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="features-img">
-                <img src="img/barber-man.jpg">
-            </div>
-        </div>
-    </section>
-    <!-- ----------END FEATURES---------- -->
+<section class="visit" id="visit">
+  <div class="wrap">
+    <h2>Your first visit</h2>
+    <details open><summary>What should I bring?</summary><p>A photo of a cut you like helps. If you don't have one, we'll talk it through first.</p></details>
+    <details><summary>Should I wash my hair before I come?</summary><p>No need. Add a wash to your booking and we'll do it at the basin.</p></details>
+    <details><summary>What if I'm running late?</summary><p>We hold your chair for 10 minutes. After that we'll fit you into the next free time.</p></details>
+    <details><summary>Do you cut children's hair?</summary><p>Yes, from age four. Weekday mornings are the quietest.</p></details>
+  </div>
+</section>
+</main>
 
-    <!-- ----------SERVICES---------- -->
-    <section id="service">
-        <div class="title-text">
-            <p>SERVICES</p>
-            <h1>We Provide Better</h1>
-        </div>
-        <div class="service-box">
-            <div class="single-service">
-                <img src="img/pic-1.jpg">
-                <div class="overlay"></div>
-                <div class="service-desc">
-                    <h3>Hair Styling</h3>
-                    <hr>
-                    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Vel qui adipisci voluptates earum alias reiciendis. Incidunt, consectetur explicabo laboriosam.</p>
-                </div>
-            </div>
-            <div class="single-service">
-                <img src="img/pic-2.jpg">
-                <div class="overlay"></div>
-                <div class="service-desc">
-                    <h3>Beared Trim</h3>
-                    <hr>
-                    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Vel qui adipisci voluptates earum alias reiciendis. Incidunt, consectetur explicabo laboriosam.</p>
-                </div>
-            </div>
-            <div class="single-service">
-                <img src="img/pic-3.jpg">
-                <div class="overlay"></div>
-                <div class="service-desc">
-                    <h3>Hair Cut</h3>
-                    <hr>
-                    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Vel qui adipisci voluptates earum alias reiciendis. Incidunt, consectetur explicabo laboriosam.</p>
-                </div>
-            </div>
-            <div class="single-service">
-                <img src="img/pic-4.jpg">
-                <div class="overlay"></div>
-                <div class="service-desc">
-                    <h3>Dry Shampoo</h3>
-                    <hr>
-                    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Vel qui adipisci voluptates earum alias reiciendis. Incidunt, consectetur explicabo laboriosam.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- ----------END SERVICES---------- -->
-
-    <!-- ----------TESTIMONIALS---------- -->
-    <section id="testimonial">
-        <div class="title-text">
-            <p>TESTIMONIAL</p>
-            <h1>What Client Says</h1>
-        </div>
-        <div class="testimonial-row">
-            <div class="testimonial-col">
-                <div class="user">
-                    <img src="img/img-1.jpg">
-                    <div class="user-info">
-                        <h4>DEVELOPER-RAK <i class="fa fa-twitter"></i></h4>
-                        <small>@developer-rak</small>
-                    </div>
-                </div>
-                <P>Lorem ipsum dolor sit amet consectetur adipisicing elit. Maxime, aut sit dolorem nisi est totam dolor molestiae commodi nesciunt. Dolores non molestiae dolor eius beatae sunt quos aliquam, ad perferendis!</P>
-            </div>
-            <div class="testimonial-col">
-                <div class="user">
-                    <img src="img/img-2.jpg">
-                    <div class="user-info">
-                        <h4>Liara Karian <i class="fa fa-twitter"></i></h4>
-                        <small>@liarakarian</small>
-                    </div>
-                </div>
-                <P>Lorem ipsum dolor sit amet consectetur adipisicing elit. Maxime, aut sit dolorem nisi est totam dolor molestiae commodi nesciunt.</P>
-            </div>
-            <div class="testimonial-col">
-                <div class="user">
-                    <img src="img/img-3.jpg">
-                    <div class="user-info">
-                        <h4>John <i class="fa fa-twitter"></i></h4>
-                        <small>@John</small>
-                    </div>
-                </div>
-                <P>Lorem ipsum dolor sit amet consectetur adipisicing elit. Maxime, aut sit dolorem nisi est totam dolor molestiae commodi nesciunt. Dolores non molestiae dolor eius beatae sunt quos aliquam, ad perferendis!</P>
-            </div>
-            <div class="testimonial-col"></div>
-            <div class="testimonial-col"></div>
-        </div>
-    </section>
-    <!-- ----------END TESTIMONIALS---------- -->
-
-    <!-- ----------FOOTER---------- -->
-    <section id="footer">
-        <img src="img/footer-img.png" class="footer-img">
-        <div class="title-text">
-            <p>CONTACT</p>
-            <h1>Visit Shop Today</h1>
-        </div>
-        <div class="footer-row">
-            <div class="footer-left">
-                <h1>Opening Hours</h1>
-                <p><i class="fa fa-clock-o"></i>Monday to Friday - 9am to 9pm</p>
-                <p><i class="fa fa-clock-o"></i>Saturday and Sunday - 8am to 11pm</p>
-            </div>
-            <div class="footer-right">
-                <h1>Get in Touch</h1>
-                <p>Shikarpur, Sindh, PAK<i class="fa fa-map-marker"></i></p>
-                <p>rkkalhoro09@gmail.com<i class="fa fa-paper-plane"></i></p>
-                <p>+92 311 0349090<i class="fa fa-phone"></i></p>
-            </div>
-        </div>
-        <div class="social-links">
-            <a href="https://www.linkedin.com/in/developer-rak" target="_blank"><i class="fa fa-linkedin"></i></a>
-            <a href="https://twitter.com/developer_rak?t=Ld5wJ6xyTH8dBmA0Omy13Q&s=09 " target="_blank"><i class="fa fa-twitter"></i></a>
-            <a href="https://instagram.com/developer_rak" target="_blank"><i class="fa fa-instagram"></i></a>
-            <a href="https://www.snapchat.com/add/developer-rak?share_id=bX5nd66Bg5Y&locale=en-GB" target="_blank"><i class="fa fa-snapchat"></i></a>
-            <a href="https://github.com/developer-rak" target="_blank"><i class="fa fa-github"></i></a>
-            <p>Copyright @ 2023 . All right Reserved <span><a href="https://github.com/developer-rak">developer-rak</a></span></p>
-        </div>
-    </section>
-    <!-- ----------END FOOTER---------- -->
-
-
-
-
-
-
-
-
-
-
-    <!-- ----------SCRIPT---------- -->
-    <script>
-        var menuBtn = document.getElementById("MenuBtn")
-        var sideNav = document.getElementById("sideNav")
-        var menu = document.getElementById("menu")
-
-        sideNav.style.right = "-250px";
-        menuBtn.onclick = function () {
-            if (sideNav.style.right == "-250px") {
-                sideNav.style.right = "0";
-                menu.src = "img/close.png";
-            }
-            else {
-                sideNav.style.right = "-250px";
-                menu.src = "img/menu.png";
-            }
-        }
-    </script>
-    <!-- ----------END SCRIPT---------- -->
-
+<footer id="hours">
+  <div class="wrap foot">
+    <div><h2>Opening hours</h2>
+      <dl><dt>Monday to Friday</dt><dd>9am to 9pm</dd><dt>Saturday and Sunday</dt><dd>8am to 11pm</dd></dl></div>
+    <div><p>This is a demo website. The shop, prices and bookings are examples.</p>
+      <p>Redesigned by <a href="https://github.com/Anjon771">Anjon</a></p></div>
+  </div>
+</footer>
+<script src="script.js"></script>
 </body>
-
 </html>
